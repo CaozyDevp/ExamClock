@@ -295,7 +295,9 @@ namespace ExamClock
                    beforeEndingNotice = 0,
                    endingNotice = false,
                    roomNumber = (ushort)0,
-                   allowControl = false;
+                   allowControl = false,
+                   enableAutoTimeSync = false,
+                   timeSyncIp = "";
 
             // TIMETABLE
             object items = new Table();
@@ -314,6 +316,8 @@ namespace ExamClock
                 source.TryGetValue($"SETTINGS.{nameof(endingNotice)}", ref endingNotice);
                 source.TryGetValue($"SETTINGS.{nameof(roomNumber)}", ref roomNumber);
                 source.TryGetValue($"SETTINGS.{nameof(allowControl)}", ref allowControl);
+                source.TryGetValue($"SETTINGS.{nameof(enableAutoTimeSync)}", ref enableAutoTimeSync);
+                source.TryGetValue($"SETTINGS.{nameof(timeSyncIp)}", ref timeSyncIp);
 
                 source.TryGetValue($"TIMETABLE.{nameof(items)}", ref items);
 
@@ -345,6 +349,8 @@ namespace ExamClock
                             new PropertyItem(nameof(endingNotice), endingNotice),
                             new PropertyItem(nameof(roomNumber), roomNumber),
                             new PropertyItem(nameof(allowControl), allowControl),
+                            new PropertyItem(nameof(enableAutoTimeSync), enableAutoTimeSync),
+                            new PropertyItem(nameof(timeSyncIp), timeSyncIp)
                         }
                     },
                     new ConfigurationItem
