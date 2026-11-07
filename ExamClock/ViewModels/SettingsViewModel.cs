@@ -520,7 +520,7 @@ namespace ExamClock.ViewModels
                     continue;
                 }
 
-                TimeTableText += $"{item.Subject} {item.BeginTime:yyyy/MM/dd} {item.BeginTime:HH:mm} {(int)item.Duration.TotalMinutes}";
+                TimeTableText += $"{item.Subject} {item.BeginTime:yyyy/MM/dd} {item.BeginTime:HH:mm} {(int)item.Duration.TotalMinutes} {item.ModifiersString}";
 
                 if (i < Configuration.Schedule.ExamItems.Count - 1)
                 {

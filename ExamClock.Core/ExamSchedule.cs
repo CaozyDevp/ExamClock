@@ -143,17 +143,22 @@ namespace ExamClock.Core
                     var subjectObj = timeTable[i][0];
                     var beginTimeObj = timeTable[i][1];
                     var durationObj = timeTable[i][2];
+                    var modifiersObj = timeTable[i][3];
 
                     if (!(subjectObj is string &&
                         beginTimeObj is DateTime &&
-                        durationObj is int))
+                        durationObj is int &&
+                        modifiersObj is string))
                     {
                         throw new Exception("Invalid type!");
                     }
 
+                    var modifiers = NoticeModifierHelper.GetModifiersFromString((string)modifiersObj);
+
                     list.Add(new ExamItem((string)subjectObj,
                         (DateTime)beginTimeObj,
-                        TimeSpan.FromMinutes((int)durationObj)));
+                        TimeSpan.FromMinutes((int)durationObj),
+                        modifiers));
                 }
                 SortExamItems(ref list);
                 _examItems = list;
@@ -179,6 +184,7 @@ namespace ExamClock.Core
                         item.Subject,
                         item.BeginTime,
                         (int)item.Duration.TotalMinutes,
+                        item.ModifiersString
                     });
                 table.Add(tableItem);
             }
