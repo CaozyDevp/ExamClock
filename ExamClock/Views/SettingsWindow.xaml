@@ -272,7 +272,7 @@
                     <TextBlock Grid.Row="2"
                                HorizontalAlignment="Left"
                                VerticalAlignment="Top"
-                               Text="格式：科目 日期 开始时间 时长"
+                               Text="格式：科目 日期 开始时间 时长 特殊参数(可选)"
                                FontFamily="{StaticResource Hei}"
                                FontSize="16"
                                Foreground="#D2D2D2" />
