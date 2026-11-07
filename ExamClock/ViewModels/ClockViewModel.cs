@@ -304,7 +304,10 @@ namespace ExamClock.ViewModels
                 // 开考铃
                 if (item.BeginTime > DateTime.Now && beginningNotice)
                 {
-                    _noticeTimes.Add(new NoticeItem(item.BeginTime, SoundType.ExamBeginning));
+                    if (item.NoticeModifiers == null || !item.NoticeModifiers.Contains(NoticeModifier.NoStartingNotice))
+                    {
+                        _noticeTimes.Add(new NoticeItem(item.BeginTime, SoundType.ExamBeginning));
+                    }
                 }
 
                 // 收卷前铃
@@ -313,14 +316,20 @@ namespace ExamClock.ViewModels
                     DateTime noticeTime = item.EndTime - beforeEnding;
                     if (noticeTime > DateTime.Now && item.Duration > beforeEnding)
                     {
-                        _noticeTimes.Add(new NoticeItem(noticeTime, noticeBeforeEnding));
+                        if (item.NoticeModifiers == null || !item.NoticeModifiers.Contains(NoticeModifier.NoBeforeEndingNotice))
+                        {
+                            _noticeTimes.Add(new NoticeItem(noticeTime, noticeBeforeEnding));
+                        }
                     }
                 }
 
                 // 结束铃
                 if (item.EndTime > DateTime.Now && endingNotice)
                 {
-                    _noticeTimes.Add(new NoticeItem(item.EndTime, SoundType.ExamEnding));
+                    if (item.NoticeModifiers == null || !item.NoticeModifiers.Contains(NoticeModifier.NoEndingNotice))
+                    {
+                        _noticeTimes.Add(new NoticeItem(item.EndTime, SoundType.ExamEnding));
+                    }
                 }
             }
 
