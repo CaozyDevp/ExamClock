@@ -59,6 +59,24 @@ namespace ExamClock
         public static string Version => (string)Application.Current.Resources["AppVersion"];
 
         /// <summary>
+        /// 是否开启自动时间同步
+        /// </summary>
+        public static bool EnableAutoTimeSync
+        {
+            get => (bool)Config.GetValue("SETTINGS.enableAutoTimeSync");
+            set => Config.SetValue("SETTINGS.enableAutoTimeSync", value);
+        }
+
+        /// <summary>
+        /// 时间同步的目标IP
+        /// </summary>
+        public static string TimeSyncIp
+        {
+            get => (string)Config.GetValue("SETTINGS.timeSyncIp");
+            set => Config.SetValue("SETTINGS.timeSyncIp", value);
+        }
+
+        /// <summary>
         /// 考试结束前提醒
         /// </summary>
         public static SoundType NoticeBeforeEnding
@@ -295,7 +313,9 @@ namespace ExamClock
                    beforeEndingNotice = 0,
                    endingNotice = false,
                    roomNumber = (ushort)0,
-                   allowControl = false;
+                   allowControl = false,
+                   enableAutoTimeSync = false,
+                   timeSyncIp = "";
 
             // TIMETABLE
             object items = new Table();
@@ -314,6 +334,8 @@ namespace ExamClock
                 source.TryGetValue($"SETTINGS.{nameof(endingNotice)}", ref endingNotice);
                 source.TryGetValue($"SETTINGS.{nameof(roomNumber)}", ref roomNumber);
                 source.TryGetValue($"SETTINGS.{nameof(allowControl)}", ref allowControl);
+                source.TryGetValue($"SETTINGS.{nameof(enableAutoTimeSync)}", ref enableAutoTimeSync);
+                source.TryGetValue($"SETTINGS.{nameof(timeSyncIp)}", ref timeSyncIp);
 
                 source.TryGetValue($"TIMETABLE.{nameof(items)}", ref items);
 
@@ -345,6 +367,8 @@ namespace ExamClock
                             new PropertyItem(nameof(endingNotice), endingNotice),
                             new PropertyItem(nameof(roomNumber), roomNumber),
                             new PropertyItem(nameof(allowControl), allowControl),
+                            new PropertyItem(nameof(enableAutoTimeSync), enableAutoTimeSync),
+                            new PropertyItem(nameof(timeSyncIp), timeSyncIp)
                         }
                     },
                     new ConfigurationItem

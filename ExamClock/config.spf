@@ -9,7 +9,9 @@
 	beginNotice = bool:"true",
 	beforeEndingNotice = int:"10",
 	endingNotice = bool:"true",
-	roomNumber = ushort:"0518"
+	roomNumber = ushort:"0518",
+	enableAutoTimeSync = bool:"true",
+	timeSyncIp = string:"10.10.10.2"
 }
 
 #TIMETABLE
