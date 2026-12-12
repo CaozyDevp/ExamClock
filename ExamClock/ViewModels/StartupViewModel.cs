@@ -129,6 +129,9 @@ namespace ExamClock.ViewModels
         public ICommand ShowSettingsWindowCommand => new RelayCommand(execute =>
         { new SettingsWindow().ShowDialog(); });
 
+        public ICommand ShowControlConfigWindowCommand => new RelayCommand(execute =>
+        { new ControlConfigWindow().ShowDialog(); });
+
         public ICommand StartExamCommand => new RelayCommand(execute =>
         {
             var clockWindow = new ClockWindow();

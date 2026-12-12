@@ -151,32 +151,55 @@
                         </Border>
 
                     </ControlTemplate>
-
-                </Button.Template>
-
-            </Button>
-
-            <Button Name="InfoButton"
-                    Grid.Row="0"
-                    Width="32"
-                    Height="32"
-                    Margin="8,6,0,0"
-                    HorizontalAlignment="Left"
-                    VerticalAlignment="Top"
-                    Command="{Binding ShowInfoCommand}"
-                    WindowChrome.IsHitTestVisibleInChrome="True">
-                <Button.Template>
-                    <ControlTemplate>
-                        <Border Background="#D4ECFF"
-                                BorderBrush="#A1D6FF"
-                                BorderThickness="2"
-                                CornerRadius="10">
-                            <Image Width="6"
-                                   Source="Images/Info.png" />
-                        </Border>
-                    </ControlTemplate>
                 </Button.Template>
             </Button>
+
+            <StackPanel Margin="8 6 0 0"
+                        Grid.Row="0"
+                        VerticalAlignment="Top"
+                        HorizontalAlignment="Left"
+                        Orientation="Horizontal">
+                <Button Name="InfoButton"
+                        Width="32"
+                        Height="32"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Top"
+                        Command="{Binding ShowInfoCommand}"
+                        WindowChrome.IsHitTestVisibleInChrome="True">
+                    <Button.Template>
+                        <ControlTemplate>
+                            <Border Background="#D4ECFF"
+                                    BorderBrush="#A1D6FF"
+                                    BorderThickness="2"
+                                    CornerRadius="10">
+                                <Image Width="6"
+                                       Source="Images/Info.png" />
+                            </Border>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+                <Button Name="ToolButton"
+                        Width="32"
+                        Margin="5 0 0 0"
+                        Height="32"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Top"
+                        Command="{Binding ShowControlConfigWindowCommand}"
+                        WindowChrome.IsHitTestVisibleInChrome="True">
+                    <Button.Template>
+                        <ControlTemplate>
+                            <Border Background="#D4ECFF"
+                                    BorderBrush="#A1D6FF"
+                                    BorderThickness="2"
+                                    CornerRadius="10">
+                                <Image Width="14"
+                                       Source="Images/Tools.png" />
+                            </Border>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+
+            </StackPanel>
         </Grid>
     </Border>
 </Window>

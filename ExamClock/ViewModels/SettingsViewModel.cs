@@ -64,7 +64,7 @@ namespace ExamClock.ViewModels
         #region Pages Switch
 
         /// <summary>
-        /// 0-总览 1-安排 2-提醒 3-集控
+        /// 0-总览 1-安排 2-提醒 3-听力
         /// </summary>
         private int _currentGrid = 0;
         public int CurrentGrid
@@ -78,7 +78,7 @@ namespace ExamClock.ViewModels
                 OnPropertyChanged(nameof(OutlineGridVisibility));
                 OnPropertyChanged(nameof(ArrangementGridVisibility));
                 OnPropertyChanged(nameof(AnnouncementGridVisibility));
-                OnPropertyChanged(nameof(CalibrationGridVisibility));
+                OnPropertyChanged(nameof(ListeningGridVisibility));
                 OnPropertyChanged(nameof(Grid0TextBrush));
                 OnPropertyChanged(nameof(Grid1TextBrush));
                 OnPropertyChanged(nameof(Grid2TextBrush));
@@ -160,7 +160,7 @@ namespace ExamClock.ViewModels
         public ICommand TurnToGrid2Command => new RelayCommand(execute => { CurrentGrid = 2; });
 
         // Grid 3
-        public Visibility CalibrationGridVisibility
+        public Visibility ListeningGridVisibility
         {
             get { return CurrentGrid == 3 ? Visibility.Visible : Visibility.Collapsed; }
         }
@@ -768,52 +768,6 @@ namespace ExamClock.ViewModels
 
         #region Grid 3
 
-        private readonly SolidColorBrush _redBrush = new SolidColorBrush(Color.FromRgb(255, 44, 44));
-        private readonly SolidColorBrush _blueBrush = new SolidColorBrush(Color.FromRgb(44, 142, 255));
-
-        public bool IsKeyLoaded => KeyManager.Loaded;
-        public string IsKeyLoadedString => IsKeyLoaded ? "已装载" : "未装载";
-        public SolidColorBrush IsKeyLoadedBrush => IsKeyLoaded ? _blueBrush : _redBrush;
-
-        public bool Permission
-        {
-            get => Configuration.AllowControl;
-            set
-            {
-                if (value == Configuration.AllowControl) return;
-
-                if (value)
-                {
-                    if (!KeyManager.Loaded)
-                    {
-                        MessageBox.Show("无法授权！请确保密钥文件存在且有效！");
-                        return;
-                    }
-                    (Application.Current as App).IsClientResponderEnabled = true;
-                }
-                else
-                {
-                    (Application.Current as App).IsClientResponderEnabled = false;
-                }
-
-                Configuration.AllowControl = value;
-                Configuration.SaveConfig();
-                OnPropertyChanged(nameof(PermissionString));
-                OnPropertyChanged(nameof(PermissionBrush));
-            }
-        }
-        public string PermissionString => Permission ? "完全" : "未授权";
-        public SolidColorBrush PermissionBrush => Permission ? _blueBrush : _redBrush;
-
-        public ICommand PermissionSwitchCommand => new RelayCommand(execute =>
-        {
-            Permission = !Permission;
-        });
-
-        public ICommand ShowTimeSyncWindowCommand => new RelayCommand(execute =>
-        {
-            new ManualTimeSyncWindow().ShowDialog();
-        });
         #endregion
     }
 }

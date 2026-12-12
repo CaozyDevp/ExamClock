@@ -92,11 +92,15 @@
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="ViewModels\ClockViewModel.cs" />
+    <Compile Include="ViewModels\ControlConfigViewModel.cs" />
     <Compile Include="ViewModels\ManualTimeSyncViewModel.cs" />
     <Compile Include="ViewModels\SettingsViewModel.cs" />
     <Compile Include="ViewModels\StartupViewModel.cs" />
     <Compile Include="Views\ClockWindow.xaml.cs">
       <DependentUpon>ClockWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\ControlConfigWindow.xaml.cs">
+      <DependentUpon>ControlConfigWindow.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\ManualTimeSyncWindow.xaml.cs">
       <DependentUpon>ManualTimeSyncWindow.xaml</DependentUpon>
@@ -122,6 +126,10 @@
     <Page Include="Views\ClockWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\ControlConfigWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Views\ManualTimeSyncWindow.xaml">
       <SubType>Designer</SubType>
@@ -268,6 +276,15 @@
   <ItemGroup>
     <Resource Include="Views\Images\Backward.png" />
     <Resource Include="Views\Images\Forward.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Views\Images\Clock.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Views\Images\Tools.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Views\Tools.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
