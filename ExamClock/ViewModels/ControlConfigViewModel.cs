@@ -126,7 +126,7 @@ namespace ExamClock.ViewModels
                 {
                     return "请输入正确的IP地址！";
                 }
-            }, "请输入目标IP地址", TargetIp).ShowDialog();
+            }, "请输入目标IP地址", TargetIp == "未设置" ? "" : TargetIp).ShowDialog();
         });
 
         public ICommand TryGetTimeCommand => new RelayCommand(async execute =>
