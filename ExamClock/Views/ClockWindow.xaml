@@ -13,7 +13,8 @@
         WindowStartupLocation="CenterScreen"
         WindowStyle="None"
         WindowState="Maximized"
-        Topmost="True">
+        Topmost="True"
+        Loaded="Window_Loaded">
     <Window.DataContext>
         <vm:ClockViewModel />
     </Window.DataContext>
@@ -368,5 +369,35 @@
                 </Grid>
             </StackPanel>
         </Grid>
+
+        <Border HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Width="380"
+                Height="200"
+                Background="Black"
+                BorderBrush="Gray"
+                BorderThickness="5"
+                CornerRadius="50"
+                Visibility="{Binding TimeSyncBorderVisibility}">
+            <Border.Effect>
+                <DropShadowEffect Opacity="0.58"
+                                  ShadowDepth="0"
+                                  BlurRadius="20"/>
+            </Border.Effect>
+            <StackPanel Orientation="Vertical"
+                        VerticalAlignment="Center">
+                <TextBlock Text="正在同步时间"
+                           Foreground="White"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           FontSize="40"/>
+                <TextBlock Text="{Binding TimeSyncIP}"
+                           Margin="0 10 0 0"
+                           Foreground="Gray"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           FontSize="30"/>
+            </StackPanel>
+        </Border>
     </Grid>
 </Window>

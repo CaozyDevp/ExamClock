@@ -29,10 +29,6 @@ namespace ExamClock.Views
         public ClockWindow()
         {
             InitializeComponent();
-
-            // 设置窗体为全屏
-            //Width = SystemParameters.FullPrimaryScreenWidth;
-            //Height = SystemParameters.FullPrimaryScreenHeight;
         }
 
         private void ExitButton_Click(object sender, RoutedEventArgs e)
@@ -44,6 +40,11 @@ namespace ExamClock.Views
         {
             base.OnClosed(e);
             (this.DataContext as ClockViewModel)?.Dispose();
+        }
+
+        private async void Window_Loaded(object sender, RoutedEventArgs e)
+        {
+            await (this.DataContext as ClockViewModel).InitAsync();
         }
     }
 }

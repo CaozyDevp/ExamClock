@@ -38,6 +38,11 @@ namespace ExamClock.ViewModels
     {
         public ClockViewModel()
         {
+
+        }
+
+        public async Task InitAsync()
+        {
             // 加载听力音频
             string path = "";
             try
@@ -66,20 +71,29 @@ namespace ExamClock.ViewModels
             {
             }
 
-            SetNoticeTimes(Configuration.Schedule.ExamItems,
-                Configuration.NoticeBeforeEnding,
-                Configuration.ExamBeginningNotice == SoundType.ExamBeginning,
-                Configuration.ExamEndingNotice == SoundType.ExamEnding);
-
             RefreshClock();
             SetEventNameAndTime();
-
             _timer = new DispatcherTimer
             {
                 Interval = TimeSpan.FromSeconds(0.4)
             };
             _timer.Tick += Timer_Tick;
             _timer.Start();
+
+            // 同步时间
+            if (IPAddress.TryParse(Configuration.TimeSyncIp, out var ip))
+            {
+                TimeSyncBorderVisibility = Visibility.Visible;
+                await TryGetAndSetTime(ip);
+                TimeSyncBorderVisibility = Visibility.Collapsed;
+            }
+
+            SetNoticeTimes(Configuration.Schedule.ExamItems,
+                Configuration.NoticeBeforeEnding,
+                Configuration.ExamBeginningNotice == SoundType.ExamBeginning,
+                Configuration.ExamEndingNotice == SoundType.ExamEnding);
+
+            SetEventNameAndTime();
         }
 
         private void Timer_Tick(object sender, EventArgs e)
@@ -445,7 +459,7 @@ namespace ExamClock.ViewModels
         /// <summary>
         /// 音频播放器
         /// </summary>
-        public MediaPlayer AudioPlayer { get; }
+        public MediaPlayer AudioPlayer { get; set; }
 
         /// <summary>
         /// 音频是否正在播放
@@ -642,6 +656,31 @@ namespace ExamClock.ViewModels
             }
         }
         private string _audioStatusText = "";
+
+        #endregion
+
+        #region TimeSync
+
+        /// <summary>
+        /// 时间同步的目的IP地址
+        /// </summary>
+        public string TimeSyncIP
+        {
+            get => "向" + Configuration.TimeSyncIp;
+        }
+
+        /// <summary>
+        /// 时间同步提示面板的可见性
+        /// </summary>
+        public Visibility TimeSyncBorderVisibility
+        {
+            get => _timeSyncBorderVisibility;
+            set
+            {
+                SetProperty(ref _timeSyncBorderVisibility, value);
+            }
+        }
+        private Visibility _timeSyncBorderVisibility = Visibility.Collapsed;
 
         #endregion
 
