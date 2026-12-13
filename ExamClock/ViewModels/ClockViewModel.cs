@@ -15,18 +15,22 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 
-using ExamClock.Core.Enums;
-using ExamClock.Models;
 using ExamClock.Core;
+using ExamClock.Core.Constants;
+using ExamClock.Core.Enums;
+using ExamClock.Core.System;
+using ExamClock.Models;
+using ExamClock.Mvvm;
 using System;
 using System.Collections.Generic;
-using System.Windows;
-using ExamClock.Mvvm;
-using System.Windows.Threading;
-using ExamClock.Core.Constants;
-using System.Windows.Media;
 using System.IO;
-using ExamClock.Core.System;
+using System.Net;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Threading;
+using TimeSync;
 
 namespace ExamClock.ViewModels
 {
@@ -334,6 +338,73 @@ namespace ExamClock.ViewModels
             }
 
             return true;
+        }
+
+        /// <summary>
+        /// 尝试获取时间（由设置中的自动时间同步IP指定）并尝试设置
+        /// </summary>
+        /// <returns></returns>
+        private async Task<bool> TryGetAndSetTime(IPAddress target)
+        {
+            try
+            {
+                var port = Configuration.TimeSyncPort;
+                var roomNumber = Configuration.RoomNumber;
+                using (var requester = new TimeSyncRequester(port))
+                {
+                    var keeper = await requester.UnicastAndGetTimeKeeperAsync(target, port, roomNumber);
+                    if (keeper == null)
+                    {
+                        // 重新尝试获取
+                        keeper = await requester.UnicastAndGetTimeKeeperAsync(target, port, roomNumber);
+                        if (keeper == null)
+                        {
+                            // 两次获取都失败
+                            return false;
+                        }
+                    }
+
+                    var secondKeeper = await requester.UnicastAndGetTimeKeeperAsync(target, port, roomNumber);
+                    if (secondKeeper == null)
+                    {
+                        return false;
+                    }
+
+                    var offset = (secondKeeper.Offset + keeper.Offset).TotalSeconds / 2;
+
+                    if (Math.Abs(keeper.Offset.TotalSeconds) < 0.5 && Math.Abs(secondKeeper.Offset.TotalSeconds) < 0.5)
+                    {
+                        // 偏差过小，则忽略
+                        return true;
+                    }
+                    if (Math.Abs((secondKeeper.Offset - keeper.Offset).TotalSeconds) > 1)
+                    {
+                        // 如果两次获取的时间偏差过大，进行最后的获取
+                        var lastKeeper = await requester.UnicastAndGetTimeKeeperAsync(target, port, roomNumber);
+                        if (lastKeeper == null)
+                        {
+                            return false;
+                        }
+
+                        if (Math.Abs((keeper.Offset - lastKeeper.Offset).TotalSeconds) < 1)
+                        {
+                            var offset1 = (keeper.Offset + lastKeeper.Offset).TotalSeconds / 2;
+                            return SystemTimeManager.SetSystemTime(DateTime.UtcNow + TimeSpan.FromSeconds(offset1));
+                        }
+                        if (Math.Abs((lastKeeper.Offset - secondKeeper.Offset).TotalSeconds) < 1)
+                        {
+                            var offset2 = (secondKeeper.Offset + lastKeeper.Offset).TotalSeconds / 2;
+                            return SystemTimeManager.SetSystemTime(DateTime.UtcNow + TimeSpan.FromSeconds(offset2));
+                        }
+                        return false;
+                    }
+                    return SystemTimeManager.SetSystemTime(DateTime.UtcNow + TimeSpan.FromSeconds(offset));
+                }
+            }
+            catch
+            {
+                return false;
+            }
         }
 
         #endregion
