@@ -8,6 +8,7 @@
         xmlns:vm="clr-namespace:ExamClock.ViewModels"
         WindowStartupLocation="CenterScreen"
         mc:Ignorable="d"
+        ResizeMode="NoResize"
         Title="ControlConfigWindow" Height="600" Width="550">
     <Window.DataContext>
         <vm:ControlConfigViewModel />
